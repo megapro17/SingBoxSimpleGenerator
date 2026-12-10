@@ -1,0 +1,85 @@
+{
+  "$schema": "https://sing-box.sagernet.org/schema.json",
+  "log": {
+    "level": "panic",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local_dns"
+      },
+      {
+        "type": "https",
+        "tag": "direct_dns",
+        "server": "1.1.1.1"
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "private",
+        "server": "local_dns"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "server": "fakeip_dns"
+      },
+      {
+        "clash_mode": "Direct",
+        "server": "local_dns"
+      }
+    ],
+    "final": "direct_dns",
+    "optimistic": true
+  },
+  "http_clients": [
+    {
+      "tag": "direct_client",
+      "version": 2
+    }
+  ],
+  "inbounds": [
+    {
+      "type": "tun",
+      "interface_name": "ens4",
+      "auto_route": true,
+      "auto_redirect": true
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "port": 53,
+        "action": "hijack-dns"
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "direct_out"
+      },
+      {
+        "rule_set": "private",
+        "outbound": "direct_out"
+      },
+      {
+        "clash_mode": "Direct",
+        "action": "resolve"
+      },
+      {
+        "clash_mode": "Direct",
+        "outbound": "direct_out"
+      },
+      {
+        "clash_mode": "Global",
+        "outbound": "proxy_out"
+      }
+    ],
+    "final": "proxy_out",
+    "auto_detect_interface": true,
+    "default_domain_resolver": "direct_dns",
+    "default_http_client": "direct_client"
+  }
+}

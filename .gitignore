@@ -1,0 +1,18 @@
+# Client secrets & generated files
+Client/template.json
+Client/config.libsonnet
+Client/.env
+Client/servers/*
+!Client/servers/.gitkeep
+Client/dist/
+
+# Server secrets & generated files
+Server/nodes.json
+Server/users.json
+Server/template.json
+Server/.env
+Server/conf.d/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

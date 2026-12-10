@@ -1,0 +1,72 @@
+{
+  "vps1": {
+    "tag": "🇳🇱 VPS 01",
+    "server": "203.0.113.10",
+    "ssh": "user@203.0.113.10",
+    "inbounds": [
+      {
+        "type": "vless",
+        "tag": "reality",
+        "listen": "127.0.0.1",
+        "listen_port": 444,
+        "tls": {
+          "enabled": true,
+          "server_name": "www.microsoft.com",
+          "reality": {
+            "enabled": true,
+            "handshake": {
+              "server": "www.microsoft.com",
+              "server_port": 443
+            },
+            "private_key": "REPLACE_WITH_PRIVATE_KEY",
+            "short_id": ["a1b2c3d4"]
+          }
+        },
+        "client": {
+          "port": 443,
+          "public_key": "REPLACE_WITH_PUBLIC_KEY",
+          "fingerprint": "chrome"
+        }
+      },
+      {
+        "type": "hysteria2",
+        "tag": "hy2",
+        "listen": "127.0.0.1",
+        "listen_port": 445,
+        "tls": {
+          "enabled": true,
+          "certificate_path": "/etc/ssl/sing-box/hy2.pem",
+          "key_path": "/etc/ssl/sing-box/hy2.key"
+        },
+        "client": {
+          "port": 443,
+          "sni": "hy2.example.com",
+          "certificate_public_key_sha256": "BASE64_ХЕШ_HY2"
+        }
+      },
+      {
+        "type": "tuic",
+        "tag": "tuic",
+        "listen": "127.0.0.1",
+        "listen_port": 446,
+        "congestion_control": "bbr",
+        "tls": {
+          "enabled": true,
+          "certificate_path": "/etc/ssl/sing-box/tuic.pem",
+          "key_path": "/etc/ssl/sing-box/tuic.key"
+        },
+        "client": {
+          "port": 443,
+          "sni": "tuic.example.com",
+          "certificate_public_key_sha256": "BASE64_ХЕШ_TUIC",
+          "extra": {
+            "server_ports": ["20000:50000"],
+            "hop_interval": "30s",
+            "up_mbps": 100,
+            "down_mbps": 100
+          }
+        }
+      }
+    ]
+  }
+}
